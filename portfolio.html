@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work — ARCP Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" id="favicon-link" href="">
+<style>
+  :root{
+    --bg:#0E1418;--surface:#16222A;--surface-2:#1B2A33;
+    --line:#24333B;--line-soft:#1A2830;
+    --text:#EAE6DE;--muted:#8A97A0;--muted-2:#63727B;
+    --accent:#E8823C;--accent-hover:#F0954E;--accent-dim:#B5652E;--teal:#34AAA2;
+    --display:'Anton',sans-serif;--body:'Manrope',sans-serif;--mono:'Space Mono',monospace;
+    --maxw:1200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 30%,transparent 55%,rgba(0,0,0,.5) 100%);mix-blend-mode:multiply}
+  body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:3;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:inline-flex;align-items:center;gap:10px}
+  .eyebrow .tc{color:var(--muted-2)}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(10px);background:rgba(14,20,24,.92);border-bottom:1px solid var(--line-soft)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,130,60,.5)}70%{box-shadow:0 0 0 7px rgba(232,130,60,0)}100%{box-shadow:0 0 0 0 rgba(232,130,60,0)}}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a.link{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+  .nav-links a.link:hover,.nav-links a.link.active{color:var(--accent)}
+  .btn{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:2px;cursor:pointer;transition:.2s;border:1px solid transparent}
+  
+  /* Mobile Toggle & Menu Dropdown */
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;z-index:25}
+  .nav-toggle span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;transition:.3s}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle.open span:nth-child(2){opacity:0}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  
+  .nav-mobile{position:absolute;top:68px;left:0;right:0;background:rgba(14,20,24,.96);border-bottom:1px solid var(--line-soft);z-index:18;display:flex;flex-direction:column;padding:20px 28px;gap:16px;transform:translateY(-150%);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none}
+  .nav-mobile.active{transform:none;opacity:1;pointer-events:auto}
+  .nav-mobile a{font-family:var(--mono);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03)}
+  .nav-mobile a:hover{color:var(--text)}
+  .btn-wa{background:var(--accent);color:#0E1418;font-weight:700}
+  .btn-wa:hover{background:var(--accent-hover);transform:translateY(-1px)}
+  .nav .btn-wa{background:#25D366;color:#0E1418}
+  .nav .btn-wa:hover{background:#20ba5a;transform:translateY(-1px)}
+  .btn svg{width:15px;height:15px}
+
+  .page-head{padding:150px 0 40px;position:relative;z-index:5}
+  .page-head::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 60% at 85% 20%,rgba(52,170,162,.10),transparent 55%)}
+  .page-head .eyebrow{margin-bottom:20px}
+  .page-head h1{font-size:clamp(44px,8vw,84px);margin-bottom:22px;line-height:.98}
+  .page-head p{font-family:var(--body);color:var(--muted);font-size:clamp(16px,1.6vw,18px);max-width:56ch}
+
+  .ruler{display:flex;align-items:flex-end;gap:0;height:34px;margin-top:44px;border-top:1px solid var(--line-soft)}
+  .ruler .tick{flex:1;border-left:1px solid var(--line-soft);height:9px;position:relative}
+  .ruler .tick:nth-child(5n+1){height:18px}
+  .ruler .tick:nth-child(5n+1)::after{content:attr(data-t);position:absolute;top:20px;left:4px;font-family:var(--mono);font-size:10px;color:var(--muted-2);letter-spacing:.05em}
+
+  .cat{padding:clamp(60px,8vw,104px) 0;border-top:1px solid var(--line-soft);position:relative;z-index:5}
+  .cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:42px;flex-wrap:wrap}
+  .cat-num{font-family:var(--mono);font-size:13px;letter-spacing:.15em;color:var(--accent);margin-bottom:14px}
+  .cat-head h2{font-size:clamp(30px,5vw,52px);line-height:1.0}
+  .cat-head .desc{font-family:var(--body);color:var(--muted);font-size:15.5px;max-width:40ch;text-align:right}
+  .flag-badge{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#0E1418;background:var(--accent);padding:5px 9px;border-radius:2px;margin-left:14px;vertical-align:middle;font-weight:700}
+
+  .frame{position:relative;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:linear-gradient(140deg,#142230,#0f1518);transition:.25s;cursor:pointer}
+  .frame::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 75% 20%,rgba(52,170,162,.12),transparent 55%),radial-gradient(70% 70% at 15% 90%,rgba(232,130,60,.12),transparent 55%);z-index:1;pointer-events:none}
+  .frame:hover{border-color:var(--accent)}
+  .frame img.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0.8;transition:opacity 0.3s, transform 0.3s}
+  .frame:hover img.thumb{opacity:1;transform:scale(1.02)}
+  
+  .frame .rt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.8;padding:0 16px;z-index:2}
+  .frame .rt b{display:block;color:var(--accent);font-weight:700;margin-bottom:3px}
+  .frame .corner{position:absolute;width:16px;height:16px;border:2px solid rgba(234,230,222,.35);z-index:2;pointer-events:none}
+  .frame .c-tl{top:10px;left:10px;border-right:none;border-bottom:none}
+  .frame .c-br{bottom:10px;right:10px;border-left:none;border-top:none}
+  .frame .dur{position:absolute;bottom:10px;right:12px;font-family:var(--mono);font-size:10.5px;color:rgba(234,230,222,.7);background:rgba(14,20,24,.6);padding:2px 6px;border-radius:2px;z-index:2}
+
+  .grid-vert{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .grid-vert .frame{aspect-ratio:9/16}
+  .grid-wide{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .grid-wide .frame{aspect-ratio:16/9}
+  .grid-sq{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-sq .frame{aspect-ratio:4/3}
+
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .grade .frame{aspect-ratio:16/9;overflow:hidden;position:relative}
+  .grade .frame::after{display:none}
+  
+  /* Split before/after styling */
+  .grade img.before-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .grade img.after-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;clip-path:polygon(var(--split, 50%) 0, 100% 0, 100% 100%, var(--split, 50%) 100%)}
+  .grade .divider{position:absolute;top:0;bottom:0;left:var(--split, 50%);width:2px;background:var(--accent);z-index:3;pointer-events:none;transform:translateX(-50%)}
+  
+  .grade .lbl{position:absolute;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(234,230,222,.85);z-index:4;background:rgba(0,0,0,0.5);padding:2px 6px;border-radius:2px}
+  .grade .lbl.b{left:12px}.grade .lbl.a{right:12px;color:var(--accent)}
+
+  /* Empty state */
+  .empty-state{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);border:1px dashed var(--line);font-family:var(--mono);font-size:13px}
+
+  .cta{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line-soft);text-align:center;position:relative;z-index:5;background:linear-gradient(180deg,transparent,rgba(27,42,51,.5))}
+  .cta .eyebrow{margin-bottom:20px}
+  .cta h2{font-size:clamp(32px,5.4vw,60px);margin-bottom:20px;line-height:1.0}
+  .cta p{font-family:var(--body);color:var(--muted);font-size:17px;max-width:40ch;margin:0 auto 32px}
+  .cta .btn-wa{padding:15px 26px;font-size:14px}
+
+  footer{border-top:1px solid var(--line-soft);padding:44px 0}
+  .foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  .foot-inner .brand{font-size:18px}
+  .foot-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted-2);text-transform:uppercase}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* MODAL VIDEO PLAYER */
+  .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .modal.active{opacity:1;pointer-events:auto}
+  .modal-overlay{position:absolute;inset:0;background:rgba(14,20,24,.85);backdrop-filter:blur(8px)}
+  .modal-container{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:6px;z-index:2;box-shadow:0 24px 48px rgba(0,0,0,.6);transform:scale(.95);transition:transform .3s ease;overflow:hidden}
+  .modal.active .modal-container{transform:none}
+  .modal-video-wrapper{width:100%;height:100%}
+  .modal-video-wrapper iframe{width:100%;height:100%;border:0}
+  .modal-close{position:absolute;top:-45px;right:0;background:none;border:none;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:8px;transition:color .2s;z-index:3}
+  .modal-close:hover{color:var(--accent)}
+  .modal-close svg{width:26px;height:26px}
+  
+  /* Vertical modal for Shorts */
+  .modal.vertical .modal-container{max-width:400px;aspect-ratio:9/16;border-radius:12px}
+  .modal.vertical .modal-close{top:12px;right:12px;background:rgba(14,20,24,.6);border:1px solid var(--line);border-radius:50%;padding:6px;backdrop-filter:blur(4px)}
+
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .mobile-only-btn{display:inline-flex !important}
+    .nav-toggle{display:block}
+    .grid-vert{grid-template-columns:repeat(2,1fr)}
+    .cat-head .desc{text-align:left}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .grid-wide,.grid-sq,.grade{grid-template-columns:1fr}
+    .grid-sq{grid-template-columns:repeat(2,1fr)}
+    .modal-close{top:-40px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand dyn-brand"><span class="dot"></span>ARCP Studio</a>
+    <div style="display:flex;align-items:center;gap:12px">
+      <!-- Mobile WA Button -->
+      <a href="" class="btn btn-wa dyn-wa-link mobile-only-btn" target="_blank" rel="noopener" style="padding: 8px 12px; font-size: 11px; display: none;">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px;margin:0"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2zm5.5-5.8c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        WA
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <nav class="nav-links">
+      <a href="portfolio.html" class="link active">Work</a>
+      <a href="index.html#about" class="link">About</a>
+      <a href="index.html#contact" class="link">Contact</a>
+      <a href="" class="btn btn-wa dyn-wa-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2zm5.5-5.8c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+        WhatsApp
+      </a>
+    </nav>
+  </div>
+  <!-- Mobile Menu Dropdown -->
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="portfolio.html" class="active">Work</a>
+    <a href="index.html#about" id="mobile-nav-about">About</a>
+    <a href="index.html#contact" id="mobile-nav-contact">Contact</a>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow"><span class="tc">REEL 01</span> — Selected work</span>
+    <h1>The work</h1>
+    <p>Four things I do, grouped by format. Click any card to play the video clip in high quality directly on the site.</p>
+    <div class="ruler">
+      <span class="tick" data-t="00:00"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+      <span class="tick" data-t="00:15"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+      <span class="tick" data-t="00:30"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+      <span class="tick" data-t="00:45"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+      <span class="tick" data-t="01:00"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span><span class="tick"></span>
+    </div>
+  </div>
+</section>
+
+<!-- SHORT FORM -->
+<section class="cat flagship">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <div>
+        <div class="cat-num">01 / FLAGSHIP</div>
+        <h2>Short form<span class="flag-badge">Specialty</span></h2>
+      </div>
+      <p class="desc">Reels, feed posts, and Shorts with a strong hook and pacing that holds the scroll — from repurposed long-form clips to social and property-marketing content.</p>
+    </div>
+    <div class="grid-vert reveal" id="grid-short_form">
+      <!-- Short form clips will be rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- LONG FORM -->
+<section class="cat">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <div>
+        <div class="cat-num">02</div>
+        <h2>Long form</h2>
+      </div>
+      <p class="desc">Podcasts, documentaries, and story-driven edits with voiceover, music, and animation — plus vlogs and commercial pieces cut for rhythm and watch-time.</p>
+    </div>
+    <div class="grid-wide reveal" id="grid-long_form">
+      <!-- Long form videos will be rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- MOTION GRAPHICS -->
+<section class="cat">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <div>
+        <div class="cat-num">03</div>
+        <h2>Motion graphics</h2>
+      </div>
+      <p class="desc">Animated titles, transitions, and graphics that add polish and energy — from preset-based work I handle in-house to fully custom animation built with a trusted collaborator.</p>
+    </div>
+    <div class="grid-sq reveal" id="grid-motion_graphics">
+      <!-- Motion graphics clips will be rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- COLOR GRADING -->
+<section class="cat">
+  <div class="wrap">
+    <div class="cat-head reveal">
+      <div>
+        <div class="cat-num">04</div>
+        <h2>Color grading</h2>
+      </div>
+      <p class="desc">Mood, contrast, and consistency shaped in DaVinci Resolve — including masking and secondary grades — shown here as before and after. Drag or hover to compare.</p>
+    </div>
+    <div class="grade reveal" id="grid-color_grading">
+      <!-- Color grading items will be rendered dynamically -->
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow">Let's work together</span>
+    <h2>Like what you see?</h2>
+    <p>Tell me about your project — the quickest way to reach me is WhatsApp.</p>
+    <a href="" class="btn btn-wa dyn-wa-link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2zm5.5-5.8c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+      Start a project
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a href="index.html" class="brand dyn-brand"><span class="dot"></span>ARCP Studio</a>
+    <span class="foot-meta"><span id="footer-text">Video editing &amp; visuals · Freelance</span> · <span id="yr"></span></span>
+  </div>
+</footer>
+
+<!-- YouTube Modal Player -->
+<div id="video-modal" class="modal">
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="modal-container">
+    <button class="modal-close" id="modal-close" aria-label="Close video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-video-wrapper">
+      <iframe id="modal-iframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

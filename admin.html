@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCP Studio — Content Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1418;--surface:#16222A;--surface-2:#1B2A33;
+    --line:#24333B;--line-soft:#1A2830;
+    --text:#EAE6DE;--muted:#8A97A0;--muted-2:#63727B;
+    --accent:#E8823C;--accent-hover:#F0954E;--accent-dim:#B5652E;--teal:#34AAA2;
+    --display:'Anton',sans-serif;--body:'Manrope',sans-serif;--mono:'Space Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%);mix-blend-mode:multiply}
+  a{color:var(--accent);text-decoration:none}
+  
+  .wrap{max-width:1000px;margin:0 auto;padding:40px 20px 100px;position:relative;z-index:5}
+  
+  /* LOGIN CARD */
+  .login-wrapper{display:flex;align-items:center;justify-content:center;min-height:90vh}
+  .login-card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:34px;width:100%;max-width:420px;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+  .login-header{text-align:center;margin-bottom:28px}
+  .login-header h1{font-family:var(--display);font-size:28px;letter-spacing:.02em;color:var(--text);margin-bottom:6px}
+  .login-header p{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.12em;text-transform:uppercase}
+  
+  /* FORMS & INPUTS */
+  label{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  input[type="text"], input[type="password"], textarea, select{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:12px 14px;color:var(--text);font-family:var(--body);font-size:14.5px;margin-bottom:20px;transition:.2s;outline:none;
+  }
+  input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus{
+    border-color:var(--accent);
+  }
+  textarea{resize:vertical}
+  
+  .btn{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:2px;cursor:pointer;transition:.2s;border:1px solid transparent;font-weight:700;
+  }
+  .btn-primary{background:var(--accent);color:#0E1418}
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-danger{background:rgba(229,72,77,.1);border-color:rgba(229,72,77,.2);color:#E5484D}
+  .btn-danger:hover{background:rgba(229,72,77,.2);border-color:#E5484D}
+  .btn-success{background:rgba(52,170,162,.1);border-color:rgba(52,170,162,.2);color:var(--teal)}
+  .btn-success:hover{background:rgba(52,170,162,.2);border-color:var(--teal)}
+  
+  /* HEADER */
+  header.admin-nav{border-bottom:1px solid var(--line-soft);background:rgba(14,20,24,.8);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--display);font-size:20px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .nav-actions{display:flex;align-items:center;gap:14px}
+  
+  /* CARD LAYOUT */
+  .admin-card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:28px;margin-bottom:34px;position:relative}
+  .admin-card h2{font-family:var(--display);font-size:22px;letter-spacing:.02em;margin-bottom:18px;border-bottom:1px solid var(--line-soft);padding-bottom:12px;color:var(--text)}
+  .admin-card h2 span{font-family:var(--mono);font-size:12px;color:var(--accent);margin-right:12px}
+  .admin-note{font-family:var(--body);font-size:13.5px;color:var(--muted);margin-bottom:20px;margin-top:-10px}
+  
+  .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:768px){
+    .field-grid{grid-template-columns:1fr}
+    .portfolio-item-row {
+      display: grid;
+      grid-template-areas:
+        "title title"
+        "tag actions";
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      padding: 16px;
+      align-items: center;
+    }
+    .portfolio-item-row .item-title {
+      grid-area: title;
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .portfolio-item-row .category-tag {
+      grid-area: tag;
+      justify-self: start;
+    }
+    .portfolio-item-row .item-actions {
+      grid-area: actions;
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .portfolio-item-row .item-actions .btn {
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+  }
+  
+  /* PORTFOLIO MANAGER */
+  .portfolio-list{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+  .portfolio-item-row{
+    display:flex;align-items:center;gap:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:2px;padding:12px 16px;transition:.2s;
+  }
+  .portfolio-item-row:hover{
+    border-color:var(--muted-2);
+  }
+  .portfolio-item-row .drag-handle{
+    cursor:grab;color:var(--muted-2);display:flex;flex-direction:column;gap:3px;
+  }
+  .portfolio-item-row .drag-handle span{
+    width:12px;height:2px;background:currentColor;display:block;
+  }
+  .portfolio-item-row .category-tag{
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--bg);color:var(--accent);border:1px solid var(--line);padding:3px 8px;border-radius:2px;white-space:nowrap;
+  }
+  .portfolio-item-row .item-title{
+    flex:1;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .portfolio-item-row .item-actions{
+    display:flex;align-items:center;gap:8px;
+  }
+  .portfolio-item-row .btn{
+    padding:6px 12px;font-size:11px;
+  }
+  
+  /* FILE UPLOAD COMPONENT */
+  .upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .upload-btn-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .preview-box {
+    margin-top: 8px;
+    margin-bottom: 20px;
+    max-height: 120px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .preview-box img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  
+  /* STATUS BAR */
+  .status-bar{
+    position:fixed;bottom:24px;right:24px;z-index:30;background:var(--surface);border:1px solid var(--teal);color:var(--text);font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:12px 20px;border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.5);display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(10px);transition:all .3s ease;pointer-events:none;
+  }
+  .status-bar.active{opacity:1;transform:none;pointer-events:auto}
+  .status-bar.error{border-color:#E5484D;color:#E5484D}
+  .status-bar .spinner{
+    width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:currentColor;border-radius:50%;animation:spin 1s linear infinite;
+  }
+  
+  /* Password field visibility toggle */
+  .password-field {
+    position: relative;
+    display: flex;
+    width: 100%;
+  }
+  .password-field input {
+    padding-right: 48px;
+  }
+  .password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 6px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 200ms ease;
+  }
+  .password-toggle:hover {
+    color: var(--accent);
+  }
+  .password-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+  .password-toggle .icon-eye-off {
+    display: none;
+  }
+  .password-field input[type="text"] + .password-toggle .icon-eye {
+    display: none;
+  }
+  .password-field input[type="text"] + .password-toggle .icon-eye-off {
+    display: block;
+  }
+
+  /* DIALOG MODAL */
+  .dialog-overlay{
+    position:fixed;inset:0;background:rgba(14,20,24,.85);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s ease;padding:20px;
+  }
+  .dialog-overlay.active{opacity:1;pointer-events:auto}
+  .dialog-box{
+    background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:32px;width:100%;max-width:600px;box-shadow:0 24px 48px rgba(0,0,0,.6);transform:scale(.95);transition:transform .3s ease;max-height:90vh;overflow-y:auto;
+  }
+  .dialog-overlay.active .dialog-box{transform:none}
+  .dialog-box h3{
+    font-family:var(--display);font-size:22px;letter-spacing:.02em;margin-bottom:20px;border-bottom:1px solid var(--line-soft);padding-bottom:12px;
+  }
+  .dialog-actions{
+    display:flex;justify-content:flex-end;gap:12px;margin-top:24px;border-top:1px solid var(--line-soft);padding-top:16px;
+  }
+  
+  @media(max-width:520px){
+    header.admin-nav .nav-inner{
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    header.admin-nav .nav-actions{
+      gap: 6px;
+    }
+    header.admin-nav .nav-actions .btn{
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+    .admin-card{
+      padding: 20px 16px;
+    }
+    .dialog-box {
+      padding: 20px 16px;
+    }
+    .dialog-actions {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dialog-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<div class="login-wrapper" id="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>ARCP Studio</h1>
+      <p>Content Management System</p>
+    </div>
+    <form id="login-form">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="admin" required autocomplete="username">
+      
+      <label>Password</label>
+      <div class="password-field">
+        <input id="login-password" type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+        <button class="password-toggle" type="button" aria-label="Show password" aria-controls="login-password" data-password-toggle>
+          <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <svg class="icon-eye-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 3 18 18"></path>
+            <path d="M10.6 10.6A2.9 2.9 0 0 0 12 15a3 3 0 0 0 2.4-1.2"></path>
+            <path d="M9.9 5.2A10.3 10.3 0 0 1 12 5c6 0 9.5 7 9.5 7a16.8 16.8 0 0 1-2.8 3.7"></path>
+            <path d="M6.2 6.7A16.5 16.5 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 4-.9"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <button class="btn btn-primary" style="width:100%;margin-top:8px" type="submit">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- CMS EDITOR VIEW (Hidden by default) -->
+<div id="cms-wrapper" style="display:none">
+  <header class="admin-nav">
+    <div class="wrap nav-inner" style="padding:0">
+      <div class="brand dyn-brand"><span class="dot"></span>ARCP Studio</div>
+      <div class="nav-actions">
+        <a href="./" target="_blank" class="btn btn-ghost">View Site</a>
+        <button class="btn btn-ghost" id="logout-btn">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" style="padding-top:40px">
+    <form id="cms-form">
+      
+      <!-- Profile settings -->
+      <div class="admin-card">
+        <h2><span>01</span>Profile Settings</h2>
+        <div class="field-grid">
+          <div>
+            <label>Studio Name</label>
+            <input type="text" name="profile.name" required>
+            
+            <label>Footer Text</label>
+            <input type="text" name="profile.footer" required>
+          </div>
+          <div>
+            <label>Favicon Path</label>
+            <input type="text" name="profile.favicon" id="favicon-image-path">
+            <div class="upload-btn-wrapper">
+              <button type="button" class="btn btn-ghost" style="width:100%">Upload Favicon</button>
+              <input type="file" name="favicon_uploader" accept="image/*" onchange="uploadImage(this, 'profile.favicon')">
+            </div>
+            <div class="preview-box" style="max-height: 80px; width: 80px;">
+              <img id="favicon-preview" src="" alt="No Favicon">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Hero settings -->
+      <div class="admin-card">
+        <h2><span>02</span>Hero Section</h2>
+        <div class="field-grid">
+          <div>
+            <label>Hero Eyebrow</label>
+            <input type="text" name="hero.eyebrow" required>
+            
+            <label>Hero Title (Use [brackets] around words to highlight in Orange)</label>
+            <textarea name="hero.title" rows="2" required></textarea>
+            
+            <label>Hero Description</label>
+            <textarea name="hero.copy" rows="3" required></textarea>
+          </div>
+          <div>
+            <label>WhatsApp Number (e.g. 62812xxxxxx)</label>
+            <input type="text" name="hero.whatsapp_number" required>
+            
+            <label>WhatsApp Message</label>
+            <textarea name="hero.whatsapp_message" rows="2" required></textarea>
+
+            <label>Hero Background Video URL (Direct MP4 URL, optional)</label>
+            <input type="text" name="hero.video_url" id="hero-video-url">
+          </div>
+        </div>
+      </div>
+
+      <!-- About section -->
+      <div class="admin-card">
+        <h2><span>03</span>About Section</h2>
+        <div class="field-grid">
+          <div>
+            <label>Kicker / Eyebrow</label>
+            <input type="text" name="about.kicker" required>
+            
+            <label>Title</label>
+            <input type="text" name="about.title" required>
+            
+            <label>Paragraph 1</label>
+            <textarea name="about.copy_1" rows="3" required></textarea>
+            
+            <label>Paragraph 2</label>
+            <textarea name="about.copy_2" rows="3" required></textarea>
+            
+            <label>Paragraph 3</label>
+            <textarea name="about.copy_3" rows="3" required></textarea>
+          </div>
+          <div>
+            <label>Tools (Comma separated, e.g. Premiere Pro, After Effects)</label>
+            <input type="text" name="about.tools" required>
+            
+            <label>Certification Status Text</label>
+            <input type="text" name="about.certification_text" required>
+            
+            <label>Portrait Photo Path</label>
+            <input type="text" name="about.portrait_image" id="portrait-image-path">
+            <div class="upload-btn-wrapper">
+              <button type="button" class="btn btn-ghost" style="width:100%">Upload Portrait Image</button>
+              <input type="file" name="portrait_uploader" accept="image/*" onchange="uploadImage(this, 'about.portrait_image')">
+            </div>
+            <div class="preview-box">
+              <img id="portrait-preview" src="" alt="No Image Selected">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showreel settings -->
+      <div class="admin-card">
+        <h2><span>04</span>Showreel Profile Video</h2>
+        <div class="field-grid">
+          <div>
+            <label>Kicker / Eyebrow</label>
+            <input type="text" name="showreel.kicker" required>
+            
+            <label>Title</label>
+            <input type="text" name="showreel.title" required>
+          </div>
+          <div>
+            <label>YouTube Video Link / ID</label>
+            <input type="text" name="showreel.video_url" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact channels -->
+      <div class="admin-card">
+        <h2><span>05</span>Contact Information</h2>
+        <div class="field-grid">
+          <div>
+            <label>Kicker / Eyebrow</label>
+            <input type="text" name="contact.kicker" required>
+            
+            <label>Title</label>
+            <input type="text" name="contact.title" required>
+            
+            <label>Contact Description</label>
+            <textarea name="contact.copy" rows="2" required></textarea>
+            
+            <label>Email Address</label>
+            <input type="text" name="contact.email" required>
+          </div>
+          <div>
+            <label>Instagram Username (without @)</label>
+            <input type="text" name="contact.instagram" required>
+            
+            <label>TikTok Username (without @)</label>
+            <input type="text" name="contact.tiktok" required>
+            
+            <label>LinkedIn Username (or full profile URL / "Coming soon")</label>
+            <input type="text" name="contact.linkedin" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio items editor -->
+      <div class="admin-card">
+        <h2><span>06</span>Portfolio Gallery Items</h2>
+        <p class="admin-note">Manage short films, long videos, motion graphics, and color grading works shown in portfolio.html.</p>
+        
+        <div class="portfolio-list" id="portfolio-items-list">
+          <!-- Render rows dynamically -->
+        </div>
+        
+        <button type="button" class="btn btn-success" id="add-portfolio-item-btn">Add Portfolio Item</button>
+      </div>
+
+      <!-- Change Password Card -->
+      <div class="admin-card">
+        <h2><span>07</span>Change Password</h2>
+        <div class="field-grid">
+          <div>
+            <label>Current Password</label>
+            <input type="password" id="change-current-password" placeholder="••••••••">
+            
+            <label>New Password</label>
+            <input type="password" id="change-new-password" placeholder="••••••••">
+          </div>
+          <div>
+            <label>Confirm New Password</label>
+            <input type="password" id="change-confirm-password" placeholder="••••••••">
+            
+            <div style="margin-top: 24px;">
+              <button class="btn btn-ghost" type="button" id="change-password-button">Update Password</button>
+            </div>
+            <output id="change-password-status" style="display:block;margin-top:14px;font-family:var(--mono);font-size:12px;font-weight:700;"></output>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submit Section -->
+      <div style="text-align:right;margin-bottom:34px">
+        <button class="btn btn-primary" type="submit" style="padding:16px 36px">Save All Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PORTFOLIO ITEM DIALOG -->
+<div class="dialog-overlay" id="portfolio-dialog">
+  <div class="dialog-box">
+    <h3 id="dialog-title">Add Portfolio Item</h3>
+    <form id="portfolio-item-form">
+      <input type="hidden" id="dialog-item-index" value="-1">
+      
+      <label>Category</label>
+      <select id="dialog-category" required onchange="toggleDialogFields()">
+        <option value="short_form">Short form (9:16)</option>
+        <option value="long_form">Long form (16:9)</option>
+        <option value="motion_graphics">Motion graphics (1:1)</option>
+        <option value="color_grading">Color grading (Before/After comparison)</option>
+      </select>
+      
+      <label>Title / Name</label>
+      <input type="text" id="dialog-item-title" required>
+      
+      <label>Description</label>
+      <textarea id="dialog-description" rows="2"></textarea>
+      
+      <!-- Video Field (for short, long, motion) -->
+      <div id="dialog-video-field">
+        <label>YouTube Link or Video ID</label>
+        <input type="text" id="dialog-video-url">
+      </div>
+      
+      <!-- Standard Thumbnail (for short, long, motion) -->
+      <div id="dialog-thumbnail-field">
+        <label>Thumbnail Image Path</label>
+        <input type="text" id="dialog-thumbnail" placeholder="Auto-generated from YouTube if left empty">
+        <div class="upload-btn-wrapper">
+          <button type="button" class="btn btn-ghost" style="width:100%">Upload Thumbnail</button>
+          <input type="file" accept="image/*" onchange="uploadImage(this, 'dialog-thumbnail')">
+        </div>
+        <div class="preview-box">
+          <img id="dialog-thumbnail-preview" src="" alt="No Thumbnail">
+        </div>
+        
+        <label>Duration badge (e.g. 0:30, optional)</label>
+        <input type="text" id="dialog-duration" placeholder="e.g. 0:30">
+      </div>
+      
+      <!-- Before / After Fields (for Color Grading only) -->
+      <div id="dialog-grading-fields" style="display:none">
+        <div class="field-grid">
+          <div>
+            <label>Before Image Path</label>
+            <input type="text" id="dialog-before-image">
+            <div class="upload-btn-wrapper">
+              <button type="button" class="btn btn-ghost" style="width:100%">Upload Before Image</button>
+              <input type="file" accept="image/*" onchange="uploadImage(this, 'dialog-before-image')">
+            </div>
+            <div class="preview-box">
+              <img id="dialog-before-preview" src="" alt="Before State">
+            </div>
+          </div>
+          <div>
+            <label>After Image Path</label>
+            <input type="text" id="dialog-after-image">
+            <div class="upload-btn-wrapper">
+              <button type="button" class="btn btn-ghost" style="width:100%">Upload After Image</button>
+              <input type="file" accept="image/*" onchange="uploadImage(this, 'dialog-after-image')">
+            </div>
+            <div class="preview-box">
+              <img id="dialog-after-preview" src="" alt="After State">
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" onclick="closePortfolioDialog()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Apply Item</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- STATUS TOAST -->
+<div class="status-bar" id="status-toast">
+  <div class="spinner" id="status-spinner"></div>
+  <span id="status-text">Saving...</span>
+</div>
+
+<script src="cms.js"></script>
+</body>
+</html>

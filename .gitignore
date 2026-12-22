@@ -1,0 +1,4 @@
+.DS_Store
+.well-known/
+cgi-bin/
+api/config.php
