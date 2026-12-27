@@ -340,13 +340,13 @@ function renderPortfolio(items) {
     const catItems = items.filter(item => item.category === cat);
     
     if (catItems.length === 0) {
-      grid.innerHTML = `<div class="empty-state">No portfolio items in this category yet.</div>`;
+      grid.innerHTML = cat === "color_grading" ? "" : `<div class="empty-state">No portfolio items in this category yet.</div>`;
       return;
     }
     
     let html = "";
     
-    catItems.forEach(item => {
+    catItems.forEach((item, idx) => {
       const videoId = getYouTubeId(item.video_url);
       
       if (cat === "color_grading") {
@@ -374,13 +374,21 @@ function renderPortfolio(items) {
         
         const aspectText = cat === "short_form" ? "9:16" : (cat === "motion_graphics" ? "4:3" : "16:9");
         const durBadge = item.duration && item.duration !== "0:00" ? `<span class="dur">${escapeHtml(item.duration)}</span>` : "";
+        const isFirstShort = cat === "short_form" && idx === 0;
+        const snipMarkup = isFirstShort
+          ? `<a class="intip" data-benda="c1" data-k="s" data-u="34" data-w="130" data-h="90" data-v="19" data-tilt="-6" style="left:6px;bottom:auto;top:-81px" href="${escapeHtml(item.video_url || "#")}" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><span class="kata ka" style="left:126px;bottom:24px">Start here!</span></a>`
+          : "";
+        const cardIdAttr = isFirstShort ? ` id="c1"` : "";
         
         html += `
-          <div class="frame" onclick="playInline(this, '${escapeHtml(item.video_url)}')">
-            ${thumbUrl ? `<img class="thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}">` : ""}
-            <span class="corner c-tl"></span><span class="corner c-br"></span>
-            <div class="rt"><b>${aspectText}</b>${escapeHtml(item.title)}</div>
-            ${durBadge}
+          <div class="kr bd">
+            ${snipMarkup}
+            <div class="frame"${cardIdAttr} onclick="playInline(this, '${escapeHtml(item.video_url)}')">
+              ${thumbUrl ? `<img class="thumb" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title)}">` : ""}
+              <span class="corner c-tl"></span><span class="corner c-br"></span>
+              <div class="rt"><b>${aspectText}</b>${escapeHtml(item.title)}</div>
+              ${durBadge}
+            </div>
           </div>
         `;
       }
@@ -391,6 +399,12 @@ function renderPortfolio(items) {
   
   // Bind events for color grading sliders
   initColorGradingSliders();
+
+  // Initialize 3D mascots after CMS portfolio DOM is ready
+  if (!window.__arcpMascotsLoaded) {
+    window.__arcpMascotsLoaded = true;
+    import("./assets/maskot/intip.js").catch(() => {});
+  }
 }
 
 function initColorGradingSliders() {
